@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Reyad | Filmmaker & Animator</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Montserrat:wght@100;400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- الأساسيات والمتغيرات (CSS Variables) --- */
+        :root {
+            --primary-black: #050505;
+            --secondary-black: #0d0d0d;
+            --cinema-red: #E50914; /* لون أحمر احترافي */
+            --pure-white: #ffffff;
+            --text-gray: #888888;
+            --font-main: 'Cairo', sans-serif;
+            --font-alt: 'Montserrat', sans-serif;
+            --transition-slow: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            --transition-fast: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--primary-black);
+            color: var(--pure-white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- الهيدر (Navigation) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition-slow);
+        }
+
+        header.header-shrink {
+            padding: 15px 8%;
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-family: var(--font-alt);
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--cinema-red);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--pure-white);
+            font-family: var(--font-alt);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition-fast);
+            opacity: 0.7;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--cinema-red);
+        }
+
+        /* --- البداية (Hero Section) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a0202 0%, #050505 100%);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-alt);
+            font-size: clamp(3rem, 10vw, 7.5rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0;
+        }
+
+        /* --- قسم الأعمال (Portfolio) --- */
+        .portfolio {
+            padding: 100px 8%;
+            background: var(--secondary-black);
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-alt);
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 4px;
+            background: var(--cinema-red);
+            margin: 0 auto;
+        }
+
+        /* الفلاتر */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: var(--text-gray);
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-alt);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-fast);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            border-color: var(--cinema-red);
+            color: var(--pure-white);
+            background: var(--cinema-red);
+        }
+
+        /* الشبكة Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .project-tag {
+            color: var(--cinema-red);
+            font-family: var(--font-alt);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- قسم التواصل (Contact Section) --- */
+        .contact {
+            padding: 120px 8%;
+            text-align: center;
+            background: var(--primary-black);
+        }
+
+        .contact h2 {
+            font-family: var(--font-alt);
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .contact p {
+            color: var(--text-gray);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .social-icon {
+            width: 70px;
+            height: 70px;
+            border: 1px solid #222;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--pure-white);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .social-icon:hover {
+            background: var(--cinema-red);
+            border-color: var(--cinema-red);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        /* --- الفوتر (Footer) --- */
+        footer {
+            padding: 40px;
+            border-top: 1px solid #111;
+            text-align: center;
+            font-family: var(--font-alt);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        /* --- حركات الظهور (Animations) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition-slow);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            header { padding: 20px; }
+            .hero-content h1 { font-size: 3.5rem; }
+            .social-links { gap: 15px; }
+            .social-icon { width: 55px; height: 55px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="logo">M. REYAD<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#work">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p id="hero-tag">Directing & Animation</p>
+            <h1 id="hero-title">Visuals<br>That Speak</h1>
+        </div>
+    </section>
+
+    <section class="portfolio" id="work">
+        <div class="section-header reveal">
+            <h2>Featured Work</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="filters reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="film">Filmmaking</button>
+            <button class="filter-btn" data-filter="anim">Animation</button>
+        </div>
+
+        <div class="grid" id="project-grid">
+            </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="reveal">
+            <h2>Get In Touch</h2>
+            <p>I'm always open to discussing new projects and creative ideas.</p>
+            
+            <div class="social-links">
+                <a href="mailto:mohamedreyad@example.com" class="social-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="https://instagram.com/mohamedreyad" target="_blank" class="social-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://linkedin.com/in/mohamedreyad" target="_blank" class="social-icon">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 MOHAMED REYAD — ALL RIGHTS RESERVED
+    </footer>
+
+    <script>
+        // --- البيانات (Projects Data) ---
+        const projects = [
+            { title: "Saudi AD", cat: "film", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/b47d58e9-9885-4b9c-b615-0c577d7efcd5_rwc_140x39x1234x925x32.jpg?h=2b25508179b1a4cf3fd2d5578c023270" },
+            { title: "Shay Blabn", cat: "anim", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/fff93e19-9b48-430a-8fae-ddcd95ed5f87_rwc_392x0x2879x2160x32.jpg?h=bbde413b1d6153b7d97f9afa708dbdbd" },
+            { title: "BCCIS Ad", cat: "film", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/af7bebd1-69f1-44d3-bb6c-48b8ae8b735a_rwc_242x0x1439x1080x32.jpg?h=3f767990d50f0102c66d97639b0bf364" },
+            { title: "Pyramids Event", cat: "film", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/1d2f63f0-81b9-4f1b-8ec6-a9e5f423f61c_rwc_242x0x1439x1080x32.jpg?h=8b778c1748ce1b028e0110d931a61abf" },
+            { title: "Novell Coffee", cat: "film", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/363a5699-c008-4f39-b557-4d60da2552cb_rwc_0x1718x2160x1620x32.jpg?h=c4de26e7b0391f0f60c865f053d3c39f" },
+            { title: "Landscape", cat: "anim", img: "https://cdn.myportfolio.com/2ac01f9b-b26e-4442-977b-5c15bbff4a73/b6b3eb8f-741c-4573-aef6-5c2d2bb143f0_rwc_471x0x1439x1080x32.jpg?h=6c623f517f15d4e64ea3160cba49c20c" }
+        ];
+
+        // --- تحميل المشاريع ديناميكياً (Advanced JS) ---
+        const grid = document.getElementById('project-grid');
+        
+        function loadProjects() {
+            projects.forEach((proj, index) => {
+                const card = document.createElement('div');
+                card.className = `project-card reveal ${proj.cat}`;
+                card.style.transitionDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <img src="${proj.img}" alt="${proj.title}">
+                    <div class="project-overlay">
+                        <div class="project-tag">${proj.cat === 'film' ? 'Filmmaking' : 'Animation'}</div>
+                        <div class="project-title">${proj.title}</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- تأثير الهيدر (Shrink) ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('header-shrink');
+            } else {
+                nav.classList.remove('header-shrink');
+            }
+        });
+
+        // --- تأثير الظهور التدريجي (Scroll Reveal) ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // --- تشغيل الوظائف ---
+        window.onload = () => {
+            loadProjects();
+            
+            // تفعيل حركة الهيرو
+            setTimeout(() => {
+                document.getElementById('hero-title').style.opacity = "1";
+                document.getElementById('hero-title').style.transform = "translateY(0)";
+                document.getElementById('hero-tag').style.opacity = "1";
+            }, 300);
+
+            // تفعيل مراقب العناصر للظهور عند التمرير
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            }, 500);
+        };
+
+        // --- نظام الفلترة (Filtering) ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                const cards = document.querySelectorAll('.project-card');
+                
+                cards.forEach(card => {
+                    if (filter === 'all' || card.classList.contains(filter)) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
